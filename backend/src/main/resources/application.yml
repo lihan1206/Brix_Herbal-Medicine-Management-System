@@ -1,0 +1,32 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: medicine-system
+  datasource:
+    url: jdbc:mysql://db:3306/medicine_db?useUnicode=true&characterEncoding=utf8&serverTimezone=GMT%2B8&useSSL=false
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  sql:
+    init:
+      mode: always
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+jwt:
+  secret: 4b6e563567346d795365637265744b6579344d65646963696e6553797374656d # Base64 encoded key
+  expiration: 86400000 # 1 day
+
+logging:
+  level:
+    com.medicine.system: DEBUG
+    org.springframework.web: INFO

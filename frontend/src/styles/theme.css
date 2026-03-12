@@ -1,0 +1,156 @@
+:root {
+  --el-color-primary: #2C5AA0;
+  --el-color-success: #4CAF50;
+  --el-color-warning: #FFC107;
+  --el-color-danger: #F44336;
+  --el-color-info: #5D9CEC;
+
+  --el-text-color-primary: #333333;
+  --el-text-color-regular: #666666;
+
+  --el-bg-color: #F8F9FA;
+}
+
+html, body, #app {
+  background-color: var(--el-bg-color);
+  font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.page-main {
+  padding: 20px 24px 40px;
+}
+
+.module-gap {
+  margin-bottom: 20px;
+}
+
+.form-vertical .el-form-item {
+  margin-bottom: 16px;
+}
+
+.form-vertical .el-form-item__label {
+  margin-right: 8px;
+}
+
+.table-comfy .el-table__row {
+  height: 52px;
+}
+
+.table-comfy .el-table .cell {
+  line-height: 52px;
+  text-align: left;
+}
+
+.col-right .cell {
+  text-align: right !important;
+}
+/* 表格悬停背景 */
+:deep(.el-table__body tr:hover) > td {
+  background-color: #F0F7FF !important;
+}
+/* 表头排序图标过渡 */
+:deep(.el-table th .caret-wrapper .sort-caret) {
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.title-main {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  color: var(--el-text-color-primary);
+}
+
+.title-sub {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--el-text-color-primary);
+}
+
+.text-body {
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--el-text-color-primary);
+}
+
+.text-muted {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--el-text-color-regular);
+}
+
+/* 按钮动效与状态 */
+.el-button {
+  transition: transform .08s ease, background .2s ease, box-shadow .2s ease, opacity .2s ease;
+}
+.el-button:active {
+  transform: scale(0.98);
+}
+.el-button--primary:hover {
+  background-image: linear-gradient(to bottom, var(--el-color-primary), #1A417D);
+}
+.el-button.is-loading .el-icon {
+  animation: spin 1s linear infinite;
+}
+.el-button.is-disabled {
+  opacity: 0.4;
+  box-shadow: none;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* 表单反馈 */
+.el-input__wrapper {
+  position: relative;
+}
+.el-input:focus-within .el-input__wrapper,
+.el-select:focus-within .el-input__wrapper {
+  box-shadow: 0 0 0 2px rgba(93, 156, 236, 0.2);
+  border-color: var(--el-color-info) !important;
+}
+.el-form-item.is-error .el-input__wrapper {
+  box-shadow: none;
+  border-color: var(--el-color-danger) !important;
+}
+.el-form-item__error {
+  color: var(--el-color-danger);
+}
+.el-form-item.is-success .el-input__wrapper {
+  border-color: var(--el-color-success) !important;
+}
+.el-form-item.is-success .el-input__wrapper::after {
+  content: '✓';
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--el-color-success);
+  font-weight: 600;
+}
+
+/* 状态标签统一样式 */
+.status-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  border-radius: 16px;
+  padding: 4px 10px;
+  white-space: nowrap;
+  line-height: 1;
+}
+.status-tag .el-icon {
+  margin-right: 4px;
+  display: inline-flex;
+}
+
+/* 操作按钮容器，防止换行与遮挡 */
+.op-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+}
